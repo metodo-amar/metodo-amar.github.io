@@ -108,11 +108,51 @@ function relatorio(i,j){
  <h3>Pontos fortes</h3><div class="card"><ul>${fortes.map(x=>`<li>${x.txt}</li>`).join("")||"<li>Nenhum item marcado.</li>"}</ul></div>
  <h3>O que custa venda</h3><div class="card"><ul>${fracos.map(x=>`<li><b>${x.txt}</b><br>${x.acao}</li>`).join("")||"<li>Nenhum item em falta.</li>"}</ul></div>
  ${a.fatos?`<h3>Fatos observados</h3><div class="card" style="white-space:pre-wrap">${esc(a.fatos)}</div>`:""}
- <button id="cp">Copiar relatório para o WhatsApp</button><button class="sec" id="pr">Imprimir ou salvar PDF</button><button class="sec" id="vt">Voltar</button><button class="link" id="ex">Excluir esta avaliação</button>`);
+ <button id="cp">Copiar relatório para o WhatsApp</button><button class="sec" id="pr">Enviar PDF pelo WhatsApp</button><button class="sec" id="vt">Voltar</button><button class="link" id="ex">Excluir esta avaliação</button>`);
  $("#cp").onclick=()=>copiar(texto,$("#cp"));
- $("#pr").onclick=()=>print();
+ $("#pr").onclick=()=>enviarPDF(texto,`Relatorio AMAR ${l.nome.replace(/[^\p{L}\p{N} ]/gu,"").trim()||"loja"} ${a.data}.pdf`);
  $("#vt").onclick=()=>loja(i);
  dois($("#ex"),()=>{l.aval.splice(j,1);save();loja(i)});
+}
+function paginas(texto){
+ const W=1240,H=1754,M=90,pg=[];let x,y;
+ const nova=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;pg.push(c);x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#2b2a2e";x.fillRect(0,0,W,150);x.fillStyle="#fff";x.font="bold 52px Helvetica,Arial,sans-serif";x.fillText("Método A.M.A.R",M,95);y=230};
+ nova();
+ texto.split("\n").slice(1).forEach(raw=>{
+  if(!raw){y+=28;return}
+  const forte=raw.startsWith("*")&&raw.endsWith("*");
+  const t=raw.replace(/^\*|\*$/g,"").replace("✅","•").replace("❌","•").replace("→","Como corrigir:");
+  const fonte=`${forte?"bold 38px":"32px"} Helvetica,Arial,sans-serif`,cor=forte?"#e5383b":"#2b2a2e";
+  const linhas=[];x.font=fonte;let atual="";
+  t.split(" ").forEach(p=>{
+   while(x.measureText(p).width>W-2*M){let n=p.length-1;while(x.measureText(p.slice(0,n)).width>W-2*M)n--;if(atual){linhas.push(atual);atual=""}linhas.push(p.slice(0,n));p=p.slice(n)}
+   const teste=atual?atual+" "+p:p;if(x.measureText(teste).width>W-2*M){linhas.push(atual);atual=p}else atual=teste});
+  linhas.push(atual);
+  linhas.forEach(li=>{if(y>H-M)nova();x.font=fonte;x.fillStyle=cor;x.fillText(li,M,y);y+=forte?58:48});
+ });
+ return pg;
+}
+function criarPDF(pg){
+ const partes=[],pos=[];let tam=0;
+ const add=s=>{const b=typeof s=="string"?Uint8Array.from(s,c=>c.charCodeAt(0)):s;partes.push(b);tam+=b.length};
+ const obj=(n,corpo,bin)=>{pos[n]=tam;add(`${n} 0 obj\n${corpo}`);if(bin){add("\nstream\n");add(bin);add("\nendstream")}add("\nendobj\n")};
+ add("%PDF-1.4\n");
+ obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+ obj(2,`<< /Type /Pages /Count ${pg.length} /Kids [${pg.map((_,i)=>`${3+i*3} 0 R`).join(" ")}] >>`);
+ pg.forEach((c,i)=>{const n=3+i*3,jpg=Uint8Array.from(atob(c.toDataURL("image/jpeg",.92).split(",")[1]),k=>k.charCodeAt(0)),cmd="q 595 0 0 842 0 0 cm /I Do Q";
+  obj(n,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /I ${n+2} 0 R >> >> /Contents ${n+1} 0 R >>`);
+  obj(n+1,`<< /Length ${cmd.length} >>`,cmd);
+  obj(n+2,`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>`,jpg)});
+ const ini=tam,q=3+pg.length*3;
+ add(`xref\n0 ${q}\n0000000000 65535 f \n`);for(let n=1;n<q;n++)add(String(pos[n]).padStart(10,"0")+" 00000 n \n");
+ add(`trailer\n<< /Size ${q} /Root 1 0 R >>\nstartxref\n${ini}\n%%EOF`);
+ return new Blob(partes,{type:"application/pdf"});
+}
+async function enviarPDF(texto,nome){
+ const blob=criarPDF(paginas(texto)),arq=new File([blob],nome,{type:"application/pdf"});
+ if(navigator.canShare?.({files:[arq]})){
+  try{await navigator.share({files:[arq]})}catch(e){if(e.name!="AbortError")aviso("Não consegui compartilhar. Tente abrir pelo Safari.")}
+ }else{const u=URL.createObjectURL(blob),k=document.createElement("a");k.href=u;k.download=nome;document.body.append(k);k.click();k.remove();aviso("PDF baixado. Anexe no WhatsApp.")}
 }
 async function copiar(t,b){
  const o=b.textContent;
