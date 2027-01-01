@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IAmar (demonstração)</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="IAmar">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#fff8f3;color:#2b2a2e}
+.app{max-width:520px;margin:auto;height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{background:#2b2a2e;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+header small{display:block;color:#cfc9c6}
+button{font:inherit;border:0;border-radius:99px;padding:9px 14px;background:#e5383b;color:#fff;font-weight:700;cursor:pointer}
+#chat{flex:1;overflow:auto;padding:12px}
+.m{max-width:82%;padding:9px 12px;border-radius:14px;margin-bottom:8px;white-space:pre-wrap;line-height:1.35}
+.c{background:#d9f7c4;margin-left:auto}.a{background:#fff;border:1px solid #eadfd8}
+.r{background:#fff1f0;border:1.5px solid #e5383b;max-width:100%}
+#sug{display:flex;gap:6px;overflow-x:auto;padding:6px 12px}
+#sug button{background:#fff;color:#2b2a2e;border:1.5px solid #d9cdc5;font-weight:400;white-space:nowrap}
+form{display:flex;gap:8px;padding:8px 12px 14px}
+input,textarea{font:inherit;width:100%;padding:11px 14px;border:1.5px solid #d9cdc5;border-radius:14px;background:#fff;color:#2b2a2e}
+#cfg{flex:1;overflow:auto;padding:16px}#cfg label{display:block;font-weight:700;margin:10px 0 4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><b id="t"></b><small>Demonstração · não está ligada ao WhatsApp</small></div><button id="ed">Loja</button></header>
+<div id="chat" aria-live="polite"></div>
+<div id="sug"></div>
+<form id="f"><input id="i" placeholder="Escreva como se fosse o cliente" autocomplete="off"><button>Enviar</button></form>
+<div id="cfg" hidden></div>
+</div>
+<script>
+const CAMPOS=[["loja","Nome da loja"],["atendente","Nome da assistente"],["horario","Horário de funcionamento"],["endereco","Endereço"],["pagamento","Formas de pagamento"],["produtos","Produtos e preços (um por linha: produto = preço)"]];
+let cfg={loja:"Loja Exemplo",atendente:"IAmar",horario:"segunda a sábado, das 9h às 19h",endereco:"Rua das Flores, 100",pagamento:"Pix, débito e crédito em até 3x",produtos:"Camiseta = R$ 59\nCalça jeans = R$ 149\nTênis = R$ 229"};
+const KEY="IAmar";
+try{cfg={...cfg,...JSON.parse(localStorage.getItem(KEY))}}catch(e){}
+const $=s=>document.querySelector(s);
+const limpa=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let c,vez=0;
+function diz(t,q){const d=document.createElement("div");d.className="m "+q;d.textContent=t;$("#chat").append(d);$("#chat").scrollTop=1e9}
+const bot=(t,q="a")=>{const v=vez;setTimeout(()=>v==vez&&diz(t,q),600)};
+const produtos=()=>cfg.produtos.split("\n").map(l=>l.split("=").map(x=>x.trim())).filter(p=>p[0]&&p[1]);
+const raiz=s=>limpa(s).split(/[^a-z0-9]+/).filter(w=>w.length>2).map(w=>w.replace(/s$/,""));
+function inicio(){
+ vez++;c={nome:"",pede:"nome",pedidos:[],fim:false};
+ $("#t").textContent=cfg.atendente+" · "+cfg.loja;$("#chat").innerHTML="";
+ $("#sug").innerHTML="";
+ ["Quanto custa?","Qual o horário?","Onde fica?","Aceita cartão?","Quero falar com uma pessoa"].forEach(s=>{const b=document.createElement("button");b.type="button";b.textContent=s;b.onclick=()=>manda(s);$("#sug").append(b)});
+ bot(`Oi! Aqui é ${cfg.atendente}, assistente da ${cfg.loja}. Como posso te chamar?`);
+}
+function passa(){
+ c.fim=true;
+ bot(`${c.nome?c.nome+", v":"V"}ou chamar uma pessoa da equipe para continuar com você. 😊`);
+ bot(`📋 Aviso para o vendedor (o cliente não vê)\nCliente: ${c.nome||"não informou"}\nPerguntou:\n${c.pedidos.map(p=>"• "+p).join("\n")}`,"a r");
+}
+function manda(texto){
+ texto=texto.trim();if(!texto)return;
+ diz(texto,"c");
+ if(c.fim)return bot("A equipe já foi avisada e continua a conversa. (Toque em “Loja” e salve para recomeçar a demonstração.)");
+ const t=limpa(texto),resp=[];
+ const pal=raiz(texto),achados=produtos().filter(p=>raiz(p[0]).some(w=>pal.includes(w)));
+ const pessoa=/(pessoa|atendente|vendedor|humano|reclam|problema|troca|devol)/.test(t);
+ if(achados.length)resp.push(achados.map(p=>`${p[0]}: ${p[1]}`).join("\n"));
+ else if(/(preco|quanto|valor|custa|catalogo|tem )/.test(t))resp.push("Estes são alguns dos nossos produtos:\n"+produtos().map(p=>`• ${p[0]}: ${p[1]}`).join("\n"));
+ if(/(horario|hora|abre|fecha|domingo|sabado)/.test(t))resp.push("Funcionamos "+cfg.horario+".");
+ if(/(onde|endereco|localiz|fica)/.test(t))resp.push("Estamos em "+cfg.endereco+".");
+ if(/(cartao|pix|pagar|pagamento|parcel|credito|debito)/.test(t))resp.push("Aceitamos "+cfg.pagamento+".");
+ const saudacao=/^(oi+|ola|bom dia|boa tarde|boa noite|tudo bem)[\s!.?,]*$/.test(t);
+ if(c.pede=="nome"&&!resp.length&&!pessoa){
+  if(saudacao)return bot("Oi! Como posso te chamar?");
+  const n=texto.replace(/^(meu nome é|me chamo|aqui é|sou o|sou a|sou|é o|é a)\s+/i,"").replace(/[.!]+$/,"");
+  if(n.split(/\s+/).length<=3&&!n.includes("?")){c.nome=n;c.pede="";return bot(`Prazer, ${n}! O que você está procurando?`)}
+ }
+ if(!saudacao&&!/^(sim|quero|pode|claro|isso|nao|obrigad[oa])[\s!.]*$/.test(t))c.pedidos.push(texto);
+ if(pessoa)return passa();
+ if(resp.length){c.pede="";return bot(resp.join("\n\n")+"\n\nQuer que eu chame um vendedor para separar para você?"+(c.nome?"":" Se quiser, me diga seu nome."))}
+ if(/^(sim|quero|pode|claro|isso)\b/.test(t))return passa();
+ if(/^(nao|obrigad)/.test(t))return bot("Tudo bem! Qualquer coisa é só chamar.");
+ if(saudacao)return bot("Oi! Em que posso ajudar?");
+ passa();
+}
+$("#f").onsubmit=e=>{e.preventDefault();manda($("#i").value);$("#i").value=""};
+const tela=ed=>["#chat","#sug","#f"].forEach(s=>$(s).hidden=ed)||($("#cfg").hidden=!ed);
+$("#ed").onclick=()=>{
+ vez++;const box=$("#cfg");box.innerHTML="";
+ CAMPOS.forEach(([k,r])=>{const l=document.createElement("label"),e=document.createElement(k=="produtos"?"textarea":"input");l.textContent=r;l.htmlFor=k;e.id=k;e.value=cfg[k];if(k=="produtos")e.rows=6;box.append(l,e)});
+ const b=document.createElement("button");b.textContent="Salvar e testar";b.style.cssText="width:100%;margin-top:14px";
+ b.onclick=()=>{CAMPOS.forEach(([k])=>cfg[k]=$("#"+k).value.trim()||cfg[k]);try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){}tela(false);inicio()};
+ box.append(b);tela(true);
+};
+inicio();
+</script>
+</body>
+</html>
