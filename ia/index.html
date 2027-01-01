@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA.mar | Soluções para empresas</title>
+<meta name="description" content="Site personalizado para sua empresa e, em breve, respostas rápidas no WhatsApp.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--n:#18305c;--b:#60beff;--c:#f4f8fd}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,-apple-system,sans-serif;background:var(--c);color:var(--n);line-height:1.5}
+section{padding:46px 20px}.w{max-width:620px;margin:auto}
+.hero{background:radial-gradient(120% 80% at 100% 0,#2a4d8c,var(--n) 60%,#101f3d);color:#fff;text-align:center}
+.logo{font-size:52px;font-weight:800}.logo i,h1 i{color:var(--b);font-style:normal}
+.dots{display:flex;gap:8px;justify-content:center;margin-bottom:26px}.dots b{width:11px;height:11px;border-radius:50%;background:#fff;animation:d 1.2s infinite}.dots b:nth-child(2){animation-delay:.2s}.dots b:nth-child(3){animation-delay:.4s}
+@keyframes d{30%{transform:translateY(-8px);background:var(--b)}}
+h1{font-size:34px;line-height:1.2}h2{font-size:27px;text-align:center;margin-bottom:20px;line-height:1.25}
+.chat{max-width:340px;margin:28px auto;text-align:left}
+.chat p{width:fit-content;max-width:85%;padding:10px 15px;border-radius:18px;margin-bottom:8px;background:#fff;color:var(--n);opacity:0;animation:m .5s forwards}
+.chat p:nth-child(even){margin-left:auto;background:var(--b)}
+.chat p:nth-child(2){animation-delay:1s}.chat p:nth-child(3){animation-delay:2s}.chat p:nth-child(4){animation-delay:3s}
+@keyframes m{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chat small{display:block;text-align:center;color:#b9cbe8}
+.btn{display:inline-block;background:var(--b);color:var(--n);font-weight:800;text-decoration:none;padding:15px 30px;border-radius:99px;box-shadow:0 10px 24px #0004}
+.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:14px;box-shadow:0 10px 28px #18305c14}
+.card h3{font-size:21px}.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:3px 11px;background:var(--b);margin-bottom:8px}
+.card ul{list-style:none;margin:10px 0}.card li:before{content:"✓ ";color:#1c8fe0;font-weight:800}
+.card a{color:var(--n);font-weight:700}
+label{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #dbe6f5;border-radius:16px;padding:14px;margin-bottom:8px;cursor:pointer}
+label input{width:22px;height:22px;accent-color:var(--n);flex:none}
+label:has(input:checked){border-color:var(--b);background:#e8f5ff}
+.bar{height:12px;background:#dbe6f5;border-radius:9px;overflow:hidden;margin:16px 0 8px}.bar i{display:block;height:100%;width:0;background:var(--b);transition:width .4s}
+#res{text-align:center;font-weight:700}
+.cta{background:var(--n);color:#fff;text-align:center}.cta .btn{margin-top:8px}
+details{background:#fff;border-radius:16px;padding:15px 18px;margin-bottom:8px}summary{font-weight:700;cursor:pointer}details p{margin-top:8px;color:#475a7d}
+footer{text-align:center;padding:30px}footer a{display:inline-flex;align-items:center;gap:8px;color:var(--n);font-weight:700;text-decoration:none}
+footer svg{width:28px;height:28px;fill:none;stroke:var(--n);stroke-width:2}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<section class="hero"><div class="w">
+<div class="logo">IA<i>.mar</i></div><div class="dots"><b></b><b></b><b></b></div>
+<h1>Sua empresa pronta para <i>vender mais?</i></h1>
+<div class="chat"><p>Oi, vocês têm o tamanho M?</p><p>Oi! Temos sim. Qual cor você quer?</p><p>Azul!</p><p>Vou chamar um vendedor.</p><small>Exemplo de como vai funcionar no WhatsApp</small></div>
+<a class="btn" href="#solucoes">Ver soluções</a>
+</div></section>
+<section id="solucoes"><div class="w"><h2>Nossas soluções</h2>
+<div class="card"><span class="tag">Disponível</span><h3>🌐 Site personalizado</h3><ul><li>Produtos com fotos e preços</li><li>Botão do WhatsApp</li><li>Horário e endereço</li><li>Domínio próprio</li></ul><a href="../modelo/">Ver um modelo de site →</a></div>
+<div class="card"><span class="tag">Em breve</span><h3>💬 WhatsApp com respostas rápidas</h3><ul><li>Responde o primeiro contato</li><li>Informa preços e horário</li><li>Chama o vendedor com um resumo</li></ul><a href="../iamar/">Testar a demonstração →</a></div>
+</div></section>
+<section><div class="w"><h2>Sua empresa está pronta?</h2>
+<div id="ck"><label><input type="checkbox">O cliente acha sua empresa na internet</label><label><input type="checkbox">Ele vê seus produtos e preços sem precisar perguntar</label><label><input type="checkbox">Ele chama no WhatsApp com um toque</label><label><input type="checkbox">Ele recebe resposta em até 5 minutos</label></div>
+<div class="bar"><i id="p"></i></div><p id="res" aria-live="polite">Marque o que sua empresa já faz</p></div></section>
+<section class="cta"><div class="w"><h2>Vamos colocar sua empresa na internet?</h2><a class="btn" href="https://wa.me/5551996055421?text=Quero%20um%20site%20para%20minha%20empresa" target="_blank" rel="noopener">Chamar no WhatsApp</a></div></section>
+<section><div class="w"><h2>Dúvidas frequentes</h2>
+<details><summary>O que preciso enviar para ter o site?</summary><p>Nome da empresa, fotos e preços dos produtos, horário, endereço e o número do WhatsApp.</p></details>
+<details><summary>O domínio fica no meu nome?</summary><p>Sim. O endereço é registrado no seu nome ou CNPJ.</p></details>
+<details><summary>Quanto custa?</summary><p>Depende do que sua empresa precisa. Chame no WhatsApp para receber a proposta.</p></details>
+<details><summary>O atendimento no WhatsApp já está disponível?</summary><p>Ainda não. Hoje existe uma demonstração, e você pode pedir para ser avisado.</p></details>
+<details><summary>Vocês treinam a minha equipe?</summary><p>O treinamento de atendimento é feito pelo <a href="../">Método A.M.A.R</a>.</p></details>
+</div></section>
+<footer><a href="https://www.instagram.com/ia.m.a.r/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Instagram</a></footer>
+<script>
+const c=[...document.querySelectorAll("#ck input")];
+document.getElementById("ck").onchange=()=>{const n=c.filter(x=>x.checked).length;document.getElementById("p").style.width=n/c.length*100+"%";document.getElementById("res").textContent=n==c.length?"Muito bem! Sua empresa está no caminho certo.":`${n} de ${c.length}. A IA.mar pode ajudar no que falta.`};
+</script>
+</body>
+</html>
