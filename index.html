@@ -6,6 +6,7 @@
 <title>Método AMAR</title>
 <meta name="claude:search" content="Método AMAR: teste e treinamento de atendimento em lojas e WhatsApp">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{--red:#e5383b;--dark:#2b2a2e;--cream:#fff8f3;--ink:#1d1420}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,7 +50,15 @@ h2 em,h1 em{font-style:normal;color:var(--red)}
 .end .btn{background:#fff;color:var(--red);margin-top:8px}
 .js .rv{opacity:0;transform:translateY(34px);transition:opacity .6s,transform .6s}
 .js .rv.on{opacity:1;transform:none}
-footer{padding:22px;text-align:center;font-size:.85rem}
+details{background:#fff;border:2px solid #f0e0d6;border-radius:18px;padding:16px 18px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--red);font-size:1.4rem;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin-top:10px;animation:up .35s both}
+footer{padding:28px;text-align:center;background:var(--dark)}
+footer a{color:#fff;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:10px}
+footer .fa-instagram{font-size:1.8rem}
 @media (prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -83,7 +92,15 @@ footer{padding:22px;text-align:center;font-size:.85rem}
 <h2>E será que a sua equipe passa no teste?</h2>
 <a class="btn" href="https://wa.me/5551996055421?text=Quero%20testar%20meu%20atendimento">Chamar no WhatsApp</a>
 </div></section>
-<footer>Método AMAR · @metodo.a.m.a.r</footer>
+<section><div class="w">
+<h2 class="rv">Dúvidas <em>frequentes</em></h2>
+<details class="rv"><summary>A equipe fica sabendo do teste?</summary><p>O teste é combinado antes com o dono da empresa. Ninguém é gravado escondido e o resultado não expõe nomes.</p></details>
+<details class="rv"><summary>O teste é só na loja física?</summary><p>Não. Avalio o atendimento na loja e também pelo WhatsApp.</p></details>
+<details class="rv"><summary>Para que tipo de empresa serve?</summary><p>Para qualquer negócio que atende clientes pessoalmente ou pelo WhatsApp.</p></details>
+<details class="rv"><summary>O que eu recebo no final?</summary><p>Uma nota de 0 a 100, o roteiro de atendimento e o treinamento da sua equipe.</p></details>
+<details class="rv"><summary>Quanto custa?</summary><p>O valor depende do tamanho da sua equipe. Chame no WhatsApp para receber uma proposta.</p></details>
+</div></section>
+<footer><a href="https://www.instagram.com/metodo.a.m.a.r/"><i class="fa-brands fa-instagram" aria-hidden="true"></i>@metodo.a.m.a.r</a></footer>
 <script>
 document.documentElement.classList.add('js');
 const rv=document.querySelectorAll('.rv');
